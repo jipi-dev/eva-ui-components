@@ -1,0 +1,226 @@
+@import "../../scss/eva-core";
+
+// Variables
+$banner-width: 260px;
+$banner-height: 380px;
+$banner-border-radius: $border-radius-12;
+$banner-image-min_height: 160px;
+$banner-horizontal-min_width: 290px;
+$banner-horizontal-min_height: 132px;
+$banner-horizontal-image-width: 164px;
+$banner-horizontal-image-min_width: 124px;
+$banner-horizontal-image-max_width: 410px;
+$banner-horizontal-full-image-content-padding: 50%;
+
+// Banner
+.eva-#{$version}-banner {
+	display: flex;
+	position: relative;
+	flex-direction: column;
+	justify-content: space-between;
+	box-sizing: border-box;
+	width: $banner-width;
+	height: $banner-height;
+	border-radius: $banner-border-radius;
+	background-color: var(--accent-primary-500);
+
+	&.-horizontal {
+		flex-direction: row;
+		width: 100%;
+		min-width: $banner-horizontal-min_width;
+		height: auto;
+		min-height: $banner-horizontal-min_height;
+
+		&.-no-radius {
+			border-radius: 0;
+
+			.banner-image {
+				border-radius: 0;
+			}
+		}
+
+		&.-full-image {
+			&:before {
+				right: 0;
+				bottom: 0;
+				left: auto;
+				width: 80%;
+				height: 100%;
+				-webkit-mask-image: radial-gradient(ellipse 210% 220% at 80% 50%, #000 30%, transparent 40%);
+				mask-image: radial-gradient(ellipse 210% 220% at 80% 50%, #000 30%, transparent 40%);
+				transform: none;
+			}
+
+			.banner-content {
+				padding-left: $banner-horizontal-full-image-content-padding;
+			}
+		}
+
+		&.-cover-image {
+			.banner-image {
+				width: $banner-horizontal-full-image-content-padding;
+			}
+
+			.banner-content {
+				width: 70%;
+			}
+		}
+
+		.banner-image {
+			flex-shrink: 0;
+			width: $banner-horizontal-image-width;
+			min-width: $banner-horizontal-image-min_width;
+			max-width: $banner-horizontal-image-max_width;
+			height: auto;
+			border-radius: $banner-border-radius 0 0 $banner-border-radius;
+
+			.banner-image-illustration {
+				height: auto;
+			}
+		}
+
+		.banner-content {
+			justify-content: center;
+		}
+
+		&.-right {
+			flex-direction: row-reverse;
+
+			.banner-image {
+				border-radius: 0 $banner-border-radius $banner-border-radius 0;
+			}
+
+			&.-no-radius {
+				.banner-image {
+					border-radius: 0;
+				}
+			}
+
+			&.-full-image {
+				&:before {
+					right: auto;
+					left: 0;
+					-webkit-mask-image: radial-gradient(ellipse 210% 220% at 20% 50%, #000 30%, transparent 40%);
+					mask-image: radial-gradient(ellipse 210% 220% at 20% 50%, #000 30%, transparent 40%);
+				}
+
+				.banner-content {
+					padding-right: $banner-horizontal-full-image-content-padding;
+					padding-left: $spacing-5;
+				}
+			}
+		}
+	}
+
+	// Variants
+	&.-accent-1 {
+		background-color: var(--accent-primary-500);
+	}
+
+	&.-accent-2 {
+		background-color: var(--accent-secondary-500);
+	}
+
+	&.-accent-3 {
+		background-color: var(--brand-tertiary-4);
+	}
+
+	&.-accent-4 {
+		background-color: var(--brand-primary-4);
+	}
+
+	&.-accent-5 {
+		background-color: var(--brand-secondary-2);
+
+		.banner-content {
+			color: var(--brand-primary-3);
+		}
+	}
+
+	&.-accent-6 {
+		background-color: var(--accent-tertiary-100);
+
+		.banner-content {
+			color: var(--brand-primary-3);
+		}
+	}
+
+	&.-full-image {
+		justify-content: flex-end;
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: cover;
+		overflow: hidden;
+
+		&:before {
+			content: "";
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: 60%;
+			pointer-events: none;
+			border-radius: inherit;
+			background-color: rgba(122, 111, 121, 0.25);
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+			-webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 0%, black 25%, black 100%);
+			mask-image: linear-gradient(to bottom, transparent 0%, transparent 0%, black 25%, black 100%);
+			mask-position: center;
+			mask-size: cover;
+			mask-repeat: no-repeat;
+			-webkit-mask-position: center;
+			-webkit-mask-size: cover;
+			-webkit-mask-repeat: no-repeat;
+		}
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.banner-image {
+		display: flex;
+		flex-grow: 1;
+		align-items: center;
+		justify-content: center;
+		width: auto;
+		min-height: $banner-image-min_height;
+		border-radius: $banner-border-radius $banner-border-radius 0 0;
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: cover;
+		overflow: hidden;
+
+		.banner-image-illustration {
+			height: 100%;
+		}
+	}
+
+	.banner-content {
+		display: flex;
+		position: relative;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-start;
+		width: 100%;
+		padding: $spacing-4 $spacing-5;
+		color: var(--color-white);
+		grid-gap: $spacing-1;
+		overflow: hidden;
+	}
+
+	.banner-content-overline,
+	.banner-content-description,
+	.banner-content-disclaimer {
+		@include eva-text-as("caption");
+	}
+
+	.banner-content-title {
+		@include eva-text-as("h4");
+	}
+
+	.banner-content-button {
+		margin-top: $spacing-2;
+	}
+}

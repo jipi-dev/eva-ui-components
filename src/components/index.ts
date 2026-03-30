@@ -25,6 +25,10 @@ export { default as Rating } from './Rating/Rating';
 export { default as ProgressBar } from './ProgressBar/ProgressBar';
 export { default as Label } from './Label/Label';
 
+// Banners
+export { default as Banner } from './Banner/Banner';
+export type { BannerProps, BannerVariant } from './Banner/Banner';
+
 // Layout & Structure
 export { default as Card } from './Card/Card';
 export { default as Separator } from './Separator/Separator';
