@@ -28,6 +28,8 @@ export { default as Label } from './Label/Label';
 // Banners
 export { default as Banner } from './Banner/Banner';
 export type { BannerProps, BannerVariant } from './Banner/Banner';
+export { default as ColorBlock } from './ColorBlock/ColorBlock';
+export type { ColorBlockProps, ColorBlockVariant } from './ColorBlock/ColorBlock';
 
 // Layout & Structure
 export { default as Card } from './Card/Card';
